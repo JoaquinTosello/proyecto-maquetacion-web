@@ -1,0 +1,278 @@
+ /* font-family: "Google Sans Code", monospace; */
+ /* font-family: "Inconsolata", monospace; */
+
+
+ *{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;  /*Mantiene ancho y alto a pesar del padding y border*/
+    font-family: "Inconsolata", monospace;
+    list-style: none; /*Saca los puntos de las listas*/
+    text-decoration: none; /*Saca el subrayado en los enlaces*/
+    color: white;
+ }
+
+ body{
+    background-color: black; /* TODO: cambiar fondo una vez termine */
+ }
+
+ header{
+    position: fixed;       /*El Header queda fijo en la parte superior */
+    right: 0;
+    top: 0;
+    z-index: 100; /*Sirve para el que header se muestre por encima*/
+    width: 100%;
+    display: flex;  
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 3%;
+    background-color: transparent;
+ }
+
+ .logo{
+    font-size: 50px;
+    font-weight: 750;
+ }
+
+ .navlist{
+    display: flex;
+
+ }
+
+ .navlist a {
+    margin-left: 60px;
+    font-size: 22px;
+    font-weight: 600;
+    border-bottom: 2px solid transparent;  /*Borde abajo de las navlist muy fachero*/
+    transition: all .5s ease;
+ }
+
+  .navlist a:hover{
+    border-bottom: 2px solid white;
+  }
+
+  #menu-icon{
+    display: none; /*En none para que se vea solo cuando la pagina se rompe horizontalmente*/
+  }
+
+  #menu-icon{
+    font-size: 35px;
+    z-index: 101; /*para que quede arriba del header, que está actualmente en 100*/
+    cursor: pointer; /*para que se ponga la manito de click cuando pasamos el mouse por encima*/
+  }
+
+  #menu-toggle{
+    display: none; /*Que nunca se vea el checkbox*/
+  }
+
+  .menu-icon-action{
+    display: none;  /*Para que nunca se le pueda hacer click*/
+  }
+
+  .hero{
+    height: 100%;
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(245.59deg, #31494e 0%, #385e70 25%, #131313 75%);
+    position: relative; /*Para que sea relativo al contenedor (nos deja usar top, bottom, left, righ)*/
+    display: grid; /*Para poder dividir el Hero en 2 columnas*/
+    grid-template-columns: 1fr 1fr; /*Estan son las 2 columnas*/
+    align-items: center; /*Alinea verticalmente el Hero*/
+    gap: 2rem;
+  }
+
+
+  section{
+    padding: 0 8%;
+  }
+
+.hero-text h5 {
+  font-size: 27px;
+  font-weight: 400;
+  margin-bottom: 25px;
+}
+
+.hero-text h1{
+  font-family: "Google Sans Code", monospace;
+  font-size: 70px;
+  line-height: 1;
+  margin: 0 0 30px;
+}
+
+
+
+.hero-text h4{
+  font-size:18px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+
+.hero-text p {
+  font-size: 20px;
+  margin-bottom: 40px;
+  line-height: 1.9;
+}
+
+.hero-img img{ 
+  border: 8px  solid #2A4E57;
+  border-radius: 50%;
+  width: 600px;
+  height: 600px;
+  margin: 10% 0 0 10%;
+  transition: 2s linear;
+}
+
+.hero-img img:hover {
+  width: 650px;
+  height: 650px;
+  opacity: 0.7;
+  
+} 
+
+.hero-text a {
+  display: inline-flex;
+  background-color: #4d4d4d;
+  border: 1px solid transparent;
+  gap: 10px;
+  padding: 22px;
+  font-size: 20px;
+  font-weight: 600;
+  border-radius: 30px;
+  transition: all .5s ease;
+}
+  
+
+.hero-text a:hover {
+  background-color: transparent;
+  border: 1px solid white;
+  transform: translateX(8px);
+}
+
+.icons{
+  position: absolute;
+  top: 50vh;
+  padding: 0 3%;
+  transform: translateY(-50%);
+}
+
+.icons i{
+  display: block;
+  margin: 30px;
+  font-size: 30px;
+  transition: all 0.5s ease;
+}
+
+.icons i:hover{
+  color: #4d4d4d;
+  transform: translateY(-5px);
+}
+
+.scroll-down{
+  position: absolute;
+  bottom: 6%;
+  right: 3%;
+}
+
+.scroll-down i{
+  display: block;
+  padding: 12px;
+  font-size: 25px;
+  background-color: #21383d;
+  border-radius: 30px;
+  transition: all 0.5s ease;
+}
+
+.scroll-down i:hover{
+  transform: translateY(5px);
+}
+
+
+ /* Media queries para que la web sea responsive */
+
+@media (max-width: 1419px){
+  section{
+    padding: 0 3%;
+    transition: 0.2s;
+  }
+
+  .hero-text{
+    padding-top: 0;
+  }
+
+  .hero-img{
+    text-align: center;
+  }
+
+  .hero-img img{
+    width: 80%;
+    margin: 10% 0 0 10%;
+  }
+
+  .hero-text p{
+    font-size: 90%;
+  }
+  
+  .scroll-down{
+    display: none;
+  }
+
+  .icons{
+    display: none;
+  }
+}
+
+@media (max-width: 768px){
+
+    .menu-icon-action{
+      display: block;
+    }
+
+    #menu-icon{
+      display: block;
+    }
+
+    .hero-text{
+      text-align: center;
+      padding-top: 100px;
+    }
+
+    .hero-img img{
+      margin: 15px 0;
+    }
+
+    .hero{
+      height: 100%;
+      gap: 1rem;
+      grid-template-columns: 1fr;
+    }
+
+    .logo{
+      font-size: 35px;
+    }
+
+    .navlist{
+      position: absolute;
+      top: 100%;
+      right: -100%;
+      width: 200px;
+      height: 200px;
+      background-color: #021b1d;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 20px;
+      transition: all 0.5s ease;
+    }
+
+    .navlist a{
+      margin: 7px 0;
+      display: block;
+    }
+
+    #menu-toggle:checked + label.menu-icon-action + ul{
+      right: 0;
+    }
+}
+
+

@@ -5,22 +5,22 @@
  *{
     padding: 0;
     margin: 0;
-    box-sizing: border-box;  /*Mantiene ancho y alto a pesar del padding y border*/
+    box-sizing: border-box;  
     font-family: "Inconsolata", monospace;
-    list-style: none; /*Saca los puntos de las listas*/
-    text-decoration: none; /*Saca el subrayado en los enlaces*/
+    list-style: none; 
+    text-decoration: none; 
     color: white;
  }
 
  body{
-    background-color: black; /* TODO: cambiar fondo una vez termine */
+    background-color: black; 
  }
 
  header{
-    position: fixed;       /*El Header queda fijo en la parte superior */
+    position: fixed;      
     right: 0;
     top: 0;
-    z-index: 100; /*Sirve para el que header se muestre por encima*/
+    z-index: 100; 
     width: 100%;
     display: flex;  
     align-items: center;
@@ -32,6 +32,9 @@
  .logo{
     font-size: 50px;
     font-weight: 750;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
  }
 
  .navlist{
@@ -43,7 +46,7 @@
     margin-left: 60px;
     font-size: 22px;
     font-weight: 600;
-    border-bottom: 2px solid transparent;  /*Borde abajo de las navlist muy fachero*/
+    border-bottom: 2px solid transparent;  
     transition: all .5s ease;
  }
 
@@ -52,21 +55,23 @@
   }
 
   #menu-icon{
-    display: none; /*En none para que se vea solo cuando la pagina se rompe horizontalmente*/
-  }
-
-  #menu-icon{
     font-size: 35px;
-    z-index: 101; /*para que quede arriba del header, que está actualmente en 100*/
-    cursor: pointer; /*para que se ponga la manito de click cuando pasamos el mouse por encima*/
+    z-index: 101;
+    cursor: pointer; 
+    display: none;
   }
 
   #menu-toggle{
-    display: none; /*Que nunca se vea el checkbox*/
+    display: none; 
+  }
+
+  #menu-toggle:checked ~ .navlist{
+    right: 0;
   }
 
   .menu-icon-action{
-    display: none;  /*Para que nunca se le pueda hacer click*/
+    display: none;
+    cursor: pointer;
   }
 
   .hero{
@@ -115,19 +120,21 @@
 }
 
 .hero-img img{ 
-  border: 8px  solid #2A4E57;
+  border: 8px solid #2A4E57;
   border-radius: 50%;
-  width: 600px;
-  height: 600px;
-  margin: 10% 0 0 10%;
-  transition: 2s linear;
+  width: 100%;
+  max-width: 450px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto;
+  transition: 0.3s ease;
 }
 
 .hero-img img:hover {
-  width: 650px;
-  height: 650px;
-  opacity: 0.7;
-  
+  transform: scale(1.05);
+  opacity: 0.9;
 } 
 
 .hero-text a {
@@ -205,8 +212,8 @@
   }
 
   .hero-img img{
+    max-width: 350px;
     width: 80%;
-    margin: 10% 0 0 10%;
   }
 
   .hero-text p{
@@ -238,7 +245,9 @@
     }
 
     .hero-img img{
-      margin: 15px 0;
+      max-width: 280px;
+      width: 70%;
+      margin: 20px auto;
     }
 
     .hero{
@@ -248,7 +257,8 @@
     }
 
     .logo{
-      font-size: 35px;
+      font-size: 20px;
+      max-width: 60%;
     }
 
     .navlist{
@@ -270,9 +280,11 @@
       display: block;
     }
 
-    #menu-toggle:checked + label.menu-icon-action + ul{
+    .navlist.open{
       right: 0;
     }
+
+  
 }
 
 
